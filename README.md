@@ -18,16 +18,19 @@ Unlike generic LLMs that may hallucinate, ClinIQ is grounded in verified medical
 3. **Diagnosis Agent**: Clinically reasons through evidence.
 4. **Risk Agent**: Flags red flags and drug interactions.
 5. **Recommendation Agent**: Suggests tests and specialist follow-up.
+6. **ClinIQ Assistant (NEW)**: A session-based RAG chatbot for general medical queries.
 
 ## 📂 Project Structure
 ```
 cliniq/
 ├── backend/
-│   ├── agents/      # Specialized AI agents
+│   ├── agents/      # Specialized AI agents (including chat_agent.py)
 │   ├── graph/       # LangGraph orchestration
 │   ├── rag/         # PDF ingestion and retrieval
 │   └── main.py      # FastAPI entry point
 ├── frontend/        # React + Vite application
+│   ├── src/hooks/   # Custom hooks (e.g., useSession.js)
+│   └── src/components/ # UI components (e.g., ChatWidget.jsx)
 └── data/            # Source medical PDFs
 ```
 
@@ -40,6 +43,7 @@ source cliniq/venv/bin/activate
 pip install -r cliniq/backend/requirements.txt
 ```
 Create a `.env` file in the root with your `GROQ_API_KEY` and `MONGO_URI`.
+*Note: Ensure `rank_bm25` is installed for hybrid retrieval.*
 
 ### 2. PDF Ingestion
 Place your medical PDFs in `cliniq/data/medical_pdfs` and run:
@@ -49,7 +53,7 @@ python cliniq/backend/rag/ingest.py
 
 ### 3. Start Backend
 ```bash
-uvicorn cliniq.backend.main:app --port 8000
+uvicorn cliniq/backend/main:app --port 8000
 ```
 
 ### 4. Start Frontend
@@ -61,3 +65,7 @@ npm run dev
 
 ## 🛡️ No-Hallucination Policy
 The system follows a strict "Insufficient Evidence" gate. If medical guidelines do not cover the patient's symptoms or if confidence is below 35%, the system will refuse to speculate and recommend specialist consultation.
+
+---
+**Summary of Recent Updates:**
+Integrated a session-based RAG medical chatbot with citation-grounded responses, stateless conversation memory, and a floating chat widget — answering general medical queries from WHO/NIH guidelines with zero persistent storage.

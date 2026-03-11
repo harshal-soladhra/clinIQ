@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import InputForm from './components/InputForm';
 import ResultReport from './components/ResultReport';
+import ChatWidget from './components/ChatWidget';
 
 function App() {
   const [view, setView] = useState('form');
@@ -51,6 +52,8 @@ function App() {
       <footer className="mt-20 border-t border-slate-200 py-8 text-center text-slate-400 text-sm">
         &copy; 2026 ClinIQ Medical Systems • Evidence-Based Reasoning Engine
       </footer>
+
+      <ChatWidget />
     </div>
   );
 }

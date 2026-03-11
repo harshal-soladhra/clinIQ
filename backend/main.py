@@ -9,6 +9,7 @@ from motor.motor_asyncio import AsyncIOMotorClient
 from dotenv import load_dotenv
 
 from graph.langgraph_pipeline import run_pipeline
+from agents.chat_agent import chat as chat_logic
 
 # Load environment variables
 load_dotenv(dotenv_path=os.path.abspath(os.path.join(os.path.dirname(__file__), ".env")))
@@ -40,6 +41,10 @@ class PatientInput(BaseModel):
     patient_history: Optional[str] = ""
     family_history: Optional[str] = ""
 
+class ChatRequest(BaseModel):
+    message: str
+    conversation_history: list = []
+
 @app.get("/health")
 def health_check():
     return {"status": "ClinIQ is running"}
@@ -67,6 +72,15 @@ async def analyze_patient(data: PatientInput):
         
     except Exception as e:
         print(f"Server Error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.post("/chat")
+async def chat_endpoint(data: ChatRequest):
+    try:
+        result = chat_logic(data.message, data.conversation_history)
+        return result
+    except Exception as e:
+        print(f"Chat Error: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
 if __name__ == "__main__":
