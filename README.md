@@ -69,3 +69,26 @@ The system follows a strict "Insufficient Evidence" gate. If medical guidelines 
 ---
 **Summary of Recent Updates:**
 Integrated a session-based RAG medical chatbot with citation-grounded responses, stateless conversation memory, and a floating chat widget — answering general medical queries from WHO/NIH guidelines with zero persistent storage.
+
+
+pdf that used is =====>
+
+WHO Documents :
+
+WHO Guidelines for the Pharmacological Treatment of Hypertension
+WHO Pocket Book of Hospital Care for Children
+WHO Guidelines on Diabetes — Diagnosis and Management
+WHO Guidelines for Treatment of Tuberculosis
+WHO Consolidated Guidelines on HIV (2023)
+WHO Guidelines on Malaria Treatment
+WHO Mental Health Gap Action Programme (mhGAP) Guidelines
+
+
+NIH / NLM Documents :
+
+NIH — JNC 8 Hypertension Guidelines
+NIH — National Asthma Education and Prevention Guidelines
+NIH — Chronic Kidney Disease Clinical Guidelines
+NIH — Diabetes Prevention Program Guidelines
+NIH — Heart Failure Clinical Guidelines (ACC/AHA)
+NIH — Chest Pain Evaluation Protocol
