@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+body {
+  @apply bg-slate-50 text-slate-900 font-sans;
+}
+
+.medical-card {
+  @apply bg-white p-6 rounded-xl shadow-sm border border-slate-200;
+}

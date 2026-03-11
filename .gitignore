@@ -1,0 +1,7 @@
+.env
+venv/
+__pycache__/
+chromadb_data/
+node_modules/
+*.pdf
+data/medical_pdfs/

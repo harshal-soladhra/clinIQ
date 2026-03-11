@@ -1,0 +1,63 @@
+# ClinIQ — AI Clinical Decision Support
+
+ClinIQ is a multi-agent clinical decision support system that helps doctors analyze patient data using evidence-based reasoning anchored in real medical literature.
+
+## 🚀 Why ClinIQ?
+Unlike generic LLMs that may hallucinate, ClinIQ is grounded in verified medical guidelines (WHO, NIH, CDC). Every diagnosis and recommendation is cited from source documents.
+
+## 🧱 Tech Stack
+- **Frontend**: React, Tailwind CSS, Vite
+- **Backend**: FastAPI, LangGraph, ChromaDB
+- **LLM**: Groq (Llama-3-70b)
+- **RAG**: Hybrid Search (Semantic + BM25), Smart Chunking
+- **Database**: MongoDB (Session Storage)
+
+## 🤖 Multi-Agent Pipeline
+1. **Parser Agent**: Structures raw medical input.
+2. **Retrieval Agent**: Fetches relevant guideline chunks.
+3. **Diagnosis Agent**: Clinically reasons through evidence.
+4. **Risk Agent**: Flags red flags and drug interactions.
+5. **Recommendation Agent**: Suggests tests and specialist follow-up.
+
+## 📂 Project Structure
+```
+cliniq/
+├── backend/
+│   ├── agents/      # Specialized AI agents
+│   ├── graph/       # LangGraph orchestration
+│   ├── rag/         # PDF ingestion and retrieval
+│   └── main.py      # FastAPI entry point
+├── frontend/        # React + Vite application
+└── data/            # Source medical PDFs
+```
+
+## 🛠️ Setup & Run
+
+### 1. Environment Setup
+```bash
+python -m venv cliniq/venv
+source cliniq/venv/bin/activate
+pip install -r cliniq/backend/requirements.txt
+```
+Create a `.env` file in the root with your `GROQ_API_KEY` and `MONGO_URI`.
+
+### 2. PDF Ingestion
+Place your medical PDFs in `cliniq/data/medical_pdfs` and run:
+```bash
+python cliniq/backend/rag/ingest.py
+```
+
+### 3. Start Backend
+```bash
+uvicorn cliniq.backend.main:app --port 8000
+```
+
+### 4. Start Frontend
+```bash
+cd cliniq/frontend
+npm install
+npm run dev
+```
+
+## 🛡️ No-Hallucination Policy
+The system follows a strict "Insufficient Evidence" gate. If medical guidelines do not cover the patient's symptoms or if confidence is below 35%, the system will refuse to speculate and recommend specialist consultation.
