@@ -29,3 +29,5 @@ if __name__ == "__main__":
     for doc in docs:
         print(f"\n--- {doc['source_filename']} ---")
         print(doc['text'][:200])
+
+# this is the work at the second 2 

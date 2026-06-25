@@ -54,3 +54,6 @@ if __name__ == "__main__":
     dummy_risks = {"risk_level": "HIGH"}
     dummy_docs = [{"source_filename": "NIH_ACS.pdf", "page_number": 5, "text": "ECG is the first-line test."}]
     print(json.dumps(recommend_next_steps(dummy_patient, dummy_diagnoses, dummy_risks, dummy_docs), indent=2))
+
+
+# working at 5

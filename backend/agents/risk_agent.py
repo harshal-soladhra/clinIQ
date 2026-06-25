@@ -45,3 +45,5 @@ if __name__ == "__main__":
     dummy_patient = {"vitals": {"BP": "190/110"}, "medications": "NSAIDs"}
     dummy_diagnoses = [{"condition": "Hypertensive Crisis"}]
     print(json.dumps(flag_risks(dummy_patient, dummy_diagnoses), indent=2))
+
+# working at 4

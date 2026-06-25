@@ -51,3 +51,5 @@ if __name__ == "__main__":
         "family_history": "father had heart attack at 50"
     }
     print(json.dumps(parse_input(test_input), indent=2))
+
+## 1 st this working 

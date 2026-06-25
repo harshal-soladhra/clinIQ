@@ -51,3 +51,5 @@ if __name__ == "__main__":
     dummy_patient = {"symptoms_list": ["chest pain"], "vitals": {"BP": "160/100"}, "risk_factors": ["smoker"]}
     dummy_docs = [{"source_filename": "WHO_HTN.pdf", "page_number": 12, "section_heading": "Diagnosis", "text": "Hypertensive crisis is defined as BP > 180/120."}]
     print(json.dumps(reason_diagnosis(dummy_patient, dummy_docs), indent=2))
+
+# working at 3 

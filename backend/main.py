@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Dict, Any, Optional
 from datetime import datetime
-from motor.motor_asyncio import AsyncIOMotorClient
+from motor.motor_asyncio import AsyncIOMotorClient #FastAPI to interact with MongoDB without blocking the server
 from dotenv import load_dotenv
 
 from graph.langgraph_pipeline import run_pipeline
