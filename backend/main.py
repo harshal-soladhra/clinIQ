@@ -8,8 +8,10 @@ from datetime import datetime
 from motor.motor_asyncio import AsyncIOMotorClient #FastAPI to interact with MongoDB without blocking the server
 from dotenv import load_dotenv
 
-from graph.langgraph_pipeline import run_pipeline
-from agents.chat_agent import chat as chat_logic
+# from graph.langgraph_pipeline import run_pipeline
+from backend.graph.langgraph_pipeline import run_pipeline
+# from agents.chat_agent import chat as chat_logic
+from backend.agents.chat_agent import chat as chat_logic
 
 # Load environment variables
 load_dotenv(dotenv_path=os.path.abspath(os.path.join(os.path.dirname(__file__), ".env")))

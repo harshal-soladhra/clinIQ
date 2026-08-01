@@ -1,6 +1,6 @@
 from typing import List, Dict
-from models.llm_config import get_llm
-from rag.retriever import retrieve
+from backend.models.llm_config import get_llm
+from backend.rag.retriever import retrieve
 
 def chat(user_message: str, conversation_history: list) -> dict:
     """

@@ -37,28 +37,38 @@ cliniq/
 ## 🛠️ Setup & Run
 
 ### 1. Environment Setup
+Navigate to the project root directory (`cliniq/`) and run:
 ```bash
-python -m venv cliniq/venv
-source cliniq/venv/bin/activate
-pip install -r cliniq/backend/requirements.txt
+# Create virtual environment
+python -m venv venv
+
+# Activate virtual environment
+
+# On Windows (CMD):
+.\venv\Scripts\activate.bat
+
+# Install dependencies
+pip install -r backend/requirements.txt
 ```
-Create a `.env` file in the root with your `GROQ_API_KEY` and `MONGO_URI`.
+Create a `.env` file in the root directory (`cliniq/`) with your `GROQ_API_KEY` and `MONGO_URI`.
 *Note: Ensure `rank_bm25` is installed for hybrid retrieval.*
 
 ### 2. PDF Ingestion
-Place your medical PDFs in `cliniq/data/medical_pdfs` and run:
+Place your medical PDFs in `data/medical_pdfs/` (nested inside the root) and run:
 ```bash
-python cliniq/backend/rag/ingest.py
+python backend/rag/ingest.py
 ```
 
 ### 3. Start Backend
+Run the backend server from the root directory:
 ```bash
-uvicorn cliniq/backend/main:app --port 8000
+python -m uvicorn backend.main:app --reload
 ```
 
 ### 4. Start Frontend
+From the root directory, navigate to the frontend folder and start the dev server:
 ```bash
-cd cliniq/frontend
+cd frontend
 npm install
 npm run dev
 ```

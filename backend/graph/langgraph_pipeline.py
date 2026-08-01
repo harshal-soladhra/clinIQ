@@ -1,11 +1,11 @@
 import os
 from typing import Dict, TypedDict, List
 from langgraph.graph import StateGraph, END
-from agents.parser_agent import parse_input
-from agents.retrieval_agent import retrieve_guidelines
-from agents.diagnosis_agent import reason_diagnosis
-from agents.risk_agent import flag_risks
-from agents.recommendation_agent import recommend_next_steps
+from backend.agents.parser_agent import parse_input
+from backend.agents.retrieval_agent import retrieve_guidelines
+from backend.agents.diagnosis_agent import reason_diagnosis
+from backend.agents.risk_agent import flag_risks
+from backend.agents.recommendation_agent import recommend_next_steps
 
 # Define the state schema
 class AgentState(TypedDict):

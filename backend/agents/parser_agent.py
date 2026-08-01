@@ -1,7 +1,7 @@
 import os
 import json
 from typing import Dict
-from models.llm_config import get_llm
+from backend.models.llm_config import get_llm
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import JsonOutputParser
 

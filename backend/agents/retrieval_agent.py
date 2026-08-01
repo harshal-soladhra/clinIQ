@@ -1,5 +1,5 @@
 from typing import List, Dict
-from rag.retriever import retrieve
+from backend.rag.retriever import retrieve
 
 def retrieve_guidelines(structured_patient: Dict) -> List[Dict]:
     """
